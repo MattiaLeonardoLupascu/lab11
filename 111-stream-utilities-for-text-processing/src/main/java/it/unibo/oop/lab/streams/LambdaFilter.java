@@ -7,8 +7,10 @@ import java.awt.GridLayout;
 import java.awt.LayoutManager;
 import java.awt.Toolkit;
 import java.io.Serial;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -41,7 +43,20 @@ public final class LambdaFilter extends JFrame {
         /**
          * Commands.
          */
-        IDENTITY("No modifications", Function.identity());
+        IDENTITY("No modifications", Function.identity()),
+
+        LOWERCASE("Phrase to lowercase", (String s) -> s.toLowerCase()),
+
+        CHARS("Number of characters", (String s) -> String.valueOf(s.length())),
+
+        LINES("Number of lines", (String s) -> String.valueOf(s.lines().count())),
+
+        /*TODO: Order and Wordcount dont work :( */
+
+        ORDER("Words in alphabetical order", (String s) -> Arrays.stream(s.split(" ")).sorted().toString()),
+
+        WORDCOUNT("Count for each word", (String s) -> Arrays.stream(s.split(" ")).collect(Collectors.groupingBy((String word) -> word, Collectors.counting())).toString());
+
 
         private final String commandName;
         private final Function<String, String> fun;
