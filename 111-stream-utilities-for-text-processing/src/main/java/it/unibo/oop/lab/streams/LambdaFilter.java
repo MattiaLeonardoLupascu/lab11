@@ -45,21 +45,25 @@ public final class LambdaFilter extends JFrame {
          */
         IDENTITY("No modifications", Function.identity()),
 
-        LOWERCASE("Phrase to lowercase", (String s) -> s.toLowerCase()),
+        LOWERCASE("Phrase to lowercase", (String s) -> 
+            s.toLowerCase()),
 
-        CHARS("Number of characters", (String s) -> String.valueOf(s.length())),
+        CHARS("Number of characters", (String s) -> 
+        String.valueOf(s.length())),
 
-        LINES("Number of lines", (String s) -> String.valueOf(s.lines().count())),
+        LINES("Number of lines", (String s) -> 
+            String.valueOf(s.lines().count())),
 
-        /*TODO: Order and Wordcount dont work :( */
-
-        ORDER("Words in alphabetical order", (String s) -> Arrays.stream(s.split(" ")).sorted().collect(Collectors.joining())), 
+        ORDER("Words in alphabetical order", (String s) -> 
+            Arrays.stream(s.split(" "))
+            .sorted()
+            .collect(Collectors.joining("\n"))), 
 
         WORDCOUNT("Count for each word", (String s) -> Arrays.stream(s.split(" "))
             .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
             .entrySet().stream()
             .map(e -> e.getKey() + "->" + e.getValue())
-            .collect(Collectors.joining())
+            .collect(Collectors.joining("\n"))
         );
 
 
