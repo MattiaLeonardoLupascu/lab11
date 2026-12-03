@@ -53,9 +53,14 @@ public final class LambdaFilter extends JFrame {
 
         /*TODO: Order and Wordcount dont work :( */
 
-        ORDER("Words in alphabetical order", (String s) -> Arrays.stream(s.split(" ")).sorted().toString()),
+        ORDER("Words in alphabetical order", (String s) -> Arrays.stream(s.split(" ")).sorted().collect(Collectors.joining())), 
 
-        WORDCOUNT("Count for each word", (String s) -> Arrays.stream(s.split(" ")).collect(Collectors.groupingBy((String word) -> word, Collectors.counting())).toString());
+        WORDCOUNT("Count for each word", (String s) -> Arrays.stream(s.split(" "))
+            .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
+            .entrySet().stream()
+            .map(e -> e.getKey() + "->" + e.getValue())
+            .collect(Collectors.joining())
+        );
 
 
         private final String commandName;
