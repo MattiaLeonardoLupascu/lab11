@@ -1,9 +1,9 @@
 package it.unibo.oop.workers02;
 
+import java.util.concurrent.TimeUnit;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
-
-import java.util.concurrent.TimeUnit;
 
 /**
  * TestMatrix for worker 2.
@@ -48,13 +48,13 @@ class TestMatrix {
         long time;
         for (final int threads : new int[] {1, 2, 3, 8, 16, 32, 100}) {
             // Replace with your implementation
-            final SumMatrix sumList = // new MultiThreadedSumMatrix(threads);
-                new SumMatrix() {
+            final SumMatrix sumList = new MultiThreadedSumMatrix(threads);
+            /*      new SumMatrix() {
                     @Override
                     public double sum(final double[][] matrix) {
                         return 0;
                     }
-                };
+                };*/
             time = System.nanoTime();
             assertEquals(sum, sumList.sum(matrix), EXPECTED_DELTA);
             time = System.nanoTime() - time;
